@@ -59,13 +59,10 @@ jobs:
       # ── 6. Copy LaTeX source into assets/cv/ ────────────────────────────────
       - name: Copy LaTeX source → assets/cv/
         run: |
+          # Only the CV source is published. Other files in the Overleaf
+          # project (application statements, cover sheets, etc.) stay private.
           mkdir -p assets/cv
-          rsync -av \
-            --exclude='.git' \
-            --exclude='*.aux'  --exclude='*.log'  --exclude='*.out' \
-            --exclude='*.fls'  --exclude='*.fdb_latexmk' \
-            --exclude='*.synctex.gz' \
-            overleaf-cv/ assets/cv/
+          cp overleaf-cv/main.tex assets/cv/main.tex
 
       # ── 7. Commit and push only when something actually changed ──────────────
       - name: Commit and push changes
